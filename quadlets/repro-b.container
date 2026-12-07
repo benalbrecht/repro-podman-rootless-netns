@@ -1,0 +1,13 @@
+[Unit]
+Description=Repro container B (sibling on same bridge network with custom UIDMap)
+After=repro-a.service
+
+[Container]
+Image=__IMAGE__
+Exec=sh -c "trap 'exit 0' TERM; while true; do sleep 1; done"
+UIDMap=0:1000:10000
+GIDMap=0:1000:10000
+Network=repro-net.network
+
+[Service]
+Restart=no

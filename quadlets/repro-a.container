@@ -1,0 +1,12 @@
+[Unit]
+Description=Repro container A (rootless-netns creator with custom UIDMap)
+
+[Container]
+Image=__IMAGE__
+Exec=sh -c "trap 'exit 0' TERM; while true; do sleep 1; done"
+UIDMap=0:1000:10000
+GIDMap=0:1000:10000
+Network=repro-net.network
+
+[Service]
+Restart=no

@@ -1,0 +1,5 @@
+[Unit]
+Description=Minimal bridge network for rootless-netns creator-crash repro
+
+[Network]
+NetworkName=repro-net
